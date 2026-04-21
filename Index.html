@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pendaftaran AEAI</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: black;
+        color: white;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    /* BLACKHOLE ANIMATION */
+    #intro {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .blackhole {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: radial-gradient(circle, black 30%, purple, blue);
+        animation: spin 2s linear infinite;
+    }
+
+    @keyframes spin {
+        from { transform: rotate(0deg) scale(1); }
+        to { transform: rotate(360deg) scale(1.2); }
+    }
+
+    h1 {
+        margin-top: 20px;
+        font-size: 20px;
+    }
+
+    /* FORM */
+    #formSection {
+        display: none;
+        padding: 20px;
+    }
+
+    input, textarea {
+        width: 80%;
+        padding: 10px;
+        margin: 10px;
+        border-radius: 10px;
+        border: none;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        background: crimson;
+        color: white;
+        cursor: pointer;
+    }
+
+    /* CARD */
+    #cardSection {
+        display: none;
+        padding: 20px;
+    }
+
+    .card {
+        width: 300px;
+        margin: auto;
+        padding: 20px;
+        border-radius: 15px;
+        color: white;
+        background: linear-gradient(45deg, brown, gold);
+        background-size: cover;
+    }
+
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <div class="blackhole"></div>
+    <h1>Selamat datang wahai calon ilmuwan</h1>
+</div>
+
+<!-- FORM -->
+<div id="formSection">
+    <h2>Pendaftaran Marga AEAI</h2>
+    <input type="text" id="nama" placeholder="Nama"><br>
+    <input type="date" id="tgl"><br>
+    <input type="text" id="tujuan" placeholder="Tujuan masuk"><br>
+    <textarea id="jawaban" placeholder="Apa yang kamu ketahui tentang astronomi?"></textarea><br>
+    <button onclick="submitForm()">Daftar</button>
+</div>
+
+<!-- CARD -->
+<div id="cardSection">
+    <h2>Kartu Anggota</h2>
+    <div class="card" id="card">
+        <h3 id="cardNama"></h3>
+        <p id="cardTgl"></p>
+        <p>AEAI MEMBER</p>
+    </div>
+    <br>
+    <button onclick="downloadCard()">Download Kartu</button>
+</div>
+
+<script>
+    // Intro delay
+    setTimeout(() => {
+        document.getElementById("intro").style.display = "none";
+        document.getElementById("formSection").style.display = "block";
+    }, 3000);
+
+    function submitForm() {
+        let nama = document.getElementById("nama").value;
+        let tgl = document.getElementById("tgl").value;
+
+        if (!nama || !tgl) {
+            alert("Isi dulu data lu dengan benar 😑");
+            return;
+        }
+
+        document.getElementById("formSection").style.display = "none";
+        document.getElementById("cardSection").style.display = "block";
+
+        document.getElementById("cardNama").innerText = nama;
+        document.getElementById("cardTgl").innerText = "Lahir: " + tgl;
+    }
+
+    function downloadCard() {
+        html2canvas(document.getElementById("card")).then(canvas => {
+            let link = document.createElement("a");
+            link.download = "kartu_AEAI.png";
+            link.href = canvas.toDataURL();
+            link.click();
+
+            // Redirect ke WhatsApp
+            setTimeout(() => {
+                window.location.href = "https://chat.whatsapp.com/FoSwKMkxAbo1gJivS3j8mS?mode=gi_t";
+            }, 1000);
+        });
+    }
+</script>
+
+<!-- LIBRARY SCREENSHOT -->
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+</body>
+</html>
